@@ -32,7 +32,7 @@ def create_student(request):
     name = (body.get("name") or "").strip()
     if not name:
         return JsonResponse({"error": "name is required"}, status=400)
-    if len(name) > 100:
+    if len(name) > 200:
         return JsonResponse({"error": "name too long"}, status=400)
 
     student, _ = Student.objects.get_or_create(name=name)
@@ -143,4 +143,5 @@ def progress(request, student_id):
             }
             for m in rows
         ]
+        print(data)
         return JsonResponse(data, safe=False)
