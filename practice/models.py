@@ -11,7 +11,7 @@ class Skill(models.Model):
 
 
 class Question(models.Model):
-    skill = models.ForeignKey(Skill, on_delete=models.CASCADE, related_name="questions")
+    skill = models.ForeignKey(Skill, on_delete=models.CASCADE, related_name="question")
     prompt = models.TextField()
     answer = models.CharField(max_length=200)
     difficulty = models.PositiveSmallIntegerField()
@@ -19,7 +19,7 @@ class Question(models.Model):
 
 class Attempt(models.Model):
     student = models.ForeignKey(Student, on_delete=models.CASCADE, related_name="attempts")
-    questions = models.ForeignKey(Question, on_delete=models.CASCADE)
+    question = models.ForeignKey(Question, on_delete=models.CASCADE)
     submitted_answer = models.CharField(max_length=200)
     is_correct = models.BooleanField()
     created_at = models.DateTimeField(auto_now_add=True)

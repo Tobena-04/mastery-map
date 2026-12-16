@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MasteryMap - Adaptive Math Practice</title>
+    <link rel="stylesheet" href="{% static 'practice/css/dashboard.css' %}">
+</head>
+<body>
+    <h1>MasteryMap</h1>
+    <p class="tagline">Adaptive math practice - demo</p>
+
+    <div id="setup">
+        <input id="studentName" placeholder="Student name (e.g. Alex)" maxlength="200" />
+        <button id="startBtn">Start</button>
+    </div>
+
+    <div id="practice">
+        <p><strong id="studentLabel"></strong></p>
+
+        <div id="questionBox" class="question">Loading...</div>
+        <input id="answerInput" placeholder="Your answer" />
+        <button id="submitBtn">Submit</button>
+        <div id="result" class="result"></div>
+
+        <h3>Progress</h3>
+        <div id="progress"></div>
+    </div>
+
+    <script src="{% static 'practice/js/dashboard.js' %}"></script>
+</body>
+</html>

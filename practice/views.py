@@ -35,7 +35,7 @@ def create_student(request):
     if len(name) > 100:
         return JsonResponse({"error": "name too long"}, status=400)
 
-    student = Student.objects.create(name=name)
+    student, _ = Student.objects.get_or_create(name=name)
     return JsonResponse({"id": student.id, "name": student.name}, status=201)
 
 
@@ -60,7 +60,7 @@ def next_question(request, student_id):
     )
 
     question = pick_best_question(
-        skill.questions.all(),
+        skill.question.all(),
         lowest.score,
         recent_ids,
     )
