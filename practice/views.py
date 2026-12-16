@@ -13,7 +13,7 @@ def dashboard(request):
 
 
 def skills(request):
-    data =  [{"id": s.id, "name": s.name} for s in Skill.objects.all()]
+    data = [{"id": s.id, "name": s.name} for s in Skill.objects.all()]
     return JsonResponse(data, safe=False)
 
 
