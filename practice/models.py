@@ -6,20 +6,20 @@ class Student(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
 
 
-class Skills(models.Model):
+class Skill(models.Model):
     name = models.CharField(max_length=200, unique=True)
 
 
-class Questions(models.Model):
-    skill = models.ForeignKey(Skills, on_delete=models.CASCADE, related_name="questions")
+class Question(models.Model):
+    skill = models.ForeignKey(Skill, on_delete=models.CASCADE, related_name="questions")
     prompt = models.TextField()
     answer = models.CharField(max_length=200)
     difficulty = models.PositiveSmallIntegerField()
 
 
-class Attempts(models.Model):
+class Attempt(models.Model):
     student = models.ForeignKey(Student, on_delete=models.CASCADE, related_name="attempts")
-    questions = models.ForeignKey(Questions, on_delete=models.CASCADE)
+    questions = models.ForeignKey(Question, on_delete=models.CASCADE)
     submitted_answer = models.CharField(max_length=200)
     is_correct = models.BooleanField()
     created_at = models.DateTimeField(auto_now_add=True)
@@ -27,7 +27,7 @@ class Attempts(models.Model):
 
 class Mastery(models.Model):
     student = models.ForeignKey(Student, on_delete=models.CASCADE, related_name="mastery")
-    skill = models.ForeignKey(Skills, on_delete=models.CASCADE)
+    skill = models.ForeignKey(Skill, on_delete=models.CASCADE)
     score = models.FloatField(default=0.0)
     attempts_count = models.PositiveSmallIntegerField(default=0)
     updated_at = models.DateTimeField(auto_now=True)
