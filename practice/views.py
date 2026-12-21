@@ -100,7 +100,7 @@ def submit_attempt(request, student_id):
     mastery, _ = Mastery.objects.get_or_create(
         student=student, skill=question.skill, defaults={"score": 0.0}
     )
-    new_score = update_mastery(mastery.score, is_correct, question.difficulty)
+    new_score = update_mastery(mastery.score, question.difficulty, is_correct)
     mastery.score = new_score
     mastery.attempts_count += 1
     mastery.save()
@@ -143,5 +143,4 @@ def progress(request, student_id):
             }
             for m in rows
         ]
-        print(data)
-        return JsonResponse(data, safe=False)
+    return JsonResponse(data, safe=False)
